@@ -1,0 +1,29 @@
+version: '3.8'
+
+services:
+  watermark-remover:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: watermark-remover:latest
+    container_name: watermark-remover
+    
+    # Resource limits (optimized for longer videos - M4 Pro with 48GB RAM)
+    mem_limit: 16g  # Increased for longer videos
+    cpus: 8  # Use more CPU cores for faster processing
+    shm_size: 4g  # Increased shared memory for video processing
+    
+    # Volume mounts
+    volumes:
+      - ./input:/app/input
+      - ./output:/app/output
+      - ./models:/root/.cache  # Model cache (includes huggingface, torch, etc.)
+    
+    # Environment variables
+    environment:
+      - PYTHONUNBUFFERED=1
+    
+    # Keep container running for interactive use
+    stdin_open: true
+    tty: true
+

@@ -1,0 +1,45 @@
+# Docker
+.dockerignore
+
+# Input/Output files (user data)
+input/*
+!input/.gitkeep
+output/*
+!output/.gitkeep
+
+# Model cache (large files, can be re-downloaded)
+models/*
+!models/.gitkeep
+
+# Logs
+*.log
+test-run*.log
+docker-build.log
+
+# Environment files
+.env
+.env.local
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+*.tmp
+*.temp
+
